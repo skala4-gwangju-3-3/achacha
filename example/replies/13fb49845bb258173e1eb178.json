@@ -1,0 +1,1 @@
+{"model": "gpt-6.1-terra", "settings": {"via": "codex-cli", "effort": "medium", "timeout": 600}, "tag": "", "reply": {"text": "{\"note\":\"표의 수정된 분석 인원과 초록·결론 및 설문 방법의 표현을 대조했습니다.\",\"objections\":[]}", "usage": {"input": 9567, "cached": 0, "cache_write": 0, "output": 57}, "seconds": 7.212837249971926, "cost": 0.009852, "replayed": false}}

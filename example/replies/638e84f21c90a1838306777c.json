@@ -1,0 +1,1 @@
+{"model": "gpt-6.1-terra", "settings": {"via": "codex-cli", "effort": "medium", "timeout": 600}, "tag": "", "reply": {"text": "{\"note\":\"만족도 기준 두 곳과 대기 시간 표준편차를 원고에서 확인했으며, 답에서 틀린 곳을 찾지 못했습니다.\",\"objections\":[]}", "usage": {"input": 5990, "cached": 5376, "cache_write": 0, "output": 45}, "seconds": 6.36735862493515, "cost": 0.0011078, "replayed": false}}

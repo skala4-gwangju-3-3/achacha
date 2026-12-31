@@ -1,0 +1,24 @@
+/* 그림 세 장이 함께 쓰는 스타일. 색은 DESIGN.md를 따른다. 위치는 각 HTML에 픽셀로 적는다. */
+@font-face { font-family: "Achacha"; src: url("../../web/fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { position: relative; width: 1720px; background: #fff; color: #15181b; font: 400 30px/1.4 "Achacha", sans-serif; word-break: keep-all; letter-spacing: -0.01em; overflow: hidden; }
+svg.lines { position: absolute; inset: 0; }
+svg.lines path { fill: none; stroke: #15181b; stroke-width: 2.5; }
+h1, .legend, .box, .area, .label { position: absolute; }
+h1 { left: 60px; top: 40px; font-size: 44px; font-weight: 700; line-height: 1.3; }
+.legend { right: 60px; top: 50px; display: flex; gap: 32px; align-items: center; color: #43494f; }
+.legend span { display: flex; gap: 12px; align-items: center; }
+.box { background: #fff; border: 2px solid #15181b; border-radius: 10px; padding: 20px 26px; }
+.box.soft { border-color: #7b838a; border-style: dashed; }
+.box.mark { background: #ffdf4f; }
+.area { background: #f1f2f3; border-radius: 16px; }
+b, h2 { font-weight: 700; }
+h2 { font-size: 36px; line-height: 1.35; display: flex; align-items: center; gap: 14px; }
+h2 + p, h2 + ul, p + p { margin-top: 6px; }
+p, li { color: #35393d; text-wrap: balance; }
+ul { list-style: none; }
+code { font: 500 30px/1.4 "Achacha", sans-serif; letter-spacing: 0; color: #15181b; }
+.no { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #15181b; color: #fff; font-size: 26px; line-height: 42px; text-align: center; }
+.tag { flex: none; padding: 1px 14px; border: 2px solid #15181b; border-radius: 10px; font-size: 28px; font-weight: 600; line-height: 1.4; background: #fff; color: #15181b; }
+.tag.ai { background: #15181b; color: #fff; }
+.label { padding: 0 8px; background: #fff; font-weight: 600; font-size: 29px; line-height: 1.3; text-align: center; }

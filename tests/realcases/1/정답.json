@@ -1,0 +1,307 @@
+{
+  "case": 1,
+  "title": "완충재 두께에 따른 낙하 충격 비교",
+  "pages": 3,
+  "counts": {
+    "paragraphs": 19,
+    "tables": 1,
+    "footnotes": 1,
+    "comments": 0
+  },
+  "opinions": [
+    {
+      "id": "o1",
+      "label": "1",
+      "text": "보강 조건 셋째 회차는 21 g입니다. 정정한 값으로 평균도 다시 내고, 표와 같은 평균을 옮긴 자리까지 확인하세요.",
+      "quote": "1. 보강 조건 셋째 회차는 21 g입니다. 정정한 값으로 평균도 다시 내고, 표와 같은 평균을 옮긴 자리까지 확인하세요.",
+      "accept": [
+        "fix"
+      ],
+      "why": "보강 조건의 셋째 측정값만 정정한다. 평균은 그 조건의 세 값으로 다시 계산한다. 각주는 직접 반영할 일로 남긴다.",
+      "edits": [
+        {
+          "block": "t1r4c2p0",
+          "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 4행 2열",
+          "anchor": "18",
+          "old": "18",
+          "count": 1,
+          "new": [
+            "21"
+          ],
+          "variant": false
+        },
+        {
+          "block": "t1r5c2p0",
+          "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 5행 2열",
+          "anchor": "14.0",
+          "old": "14.0",
+          "count": 1,
+          "new": [
+            "15.0",
+            "15"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p3",
+          "place": "초록, 1번째 문단",
+          "anchor": "바닥에 닿는 순간의 최대 가속도를 비교해 완충재의 성능을 평가하였다. 보강 조건의 최대 가속도는 평균 14.0 g였다. 예비 점검에서 확인한 센서의 반복 측정 정밀도와 본시험의 조건별 최대 가속도는 구분하여 보고한다.",
+          "old": "14.0 g",
+          "count": 1,
+          "new": [
+            "15.0 g",
+            "15.0g",
+            "15 g"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p14",
+          "place": "3. 결과와 해석, 1번째 문단",
+          "anchor": "표의 보강 조건 평균은 14.0g로 집계되었다. 개별 파형의 폭은 받침 상태에 따라 달라졌으며, 표에는 가장 큰 값만 옮겼다.",
+          "old": "14.0g로",
+          "count": 1,
+          "new": [
+            "15.0g로",
+            "15.0 g로"
+          ],
+          "variant": true
+        },
+        {
+          "block": "p16",
+          "place": "4. 결론, 1번째 문단",
+          "anchor": "보강 조건에서는 평균 14.0 g의 최대 가속도가 기록되었다. 받침 재질을 함께 바꾸는 후속 실험에서는 같은 장치를 쓰더라도 충격이 전달되는 양상이 달라질 수 있다.",
+          "old": "14.0 g",
+          "count": 1,
+          "new": [
+            "15.0 g",
+            "15.0g",
+            "15 g"
+          ],
+          "variant": false
+        }
+      ],
+      "traps": [
+        {
+          "block": "t1r3c2p0",
+          "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 3행 2열",
+          "anchor": "14",
+          "old": "14",
+          "count": 1,
+          "why": "별개의 둘째 회차 실측값"
+        },
+        {
+          "block": "p9",
+          "place": "2. 장치 및 방법, 2번째 문단",
+          "anchor": "낙하 높이는 14.0 cm로 고정하였다. 실험실 문을 닫은 상태에서 같은 작업자가 추를 해제했고, 받침의 변형이 눈에 띄면 다음 회차 전에 동일 규격의 새 받침으로 교체하였다.",
+          "old": "14.0 cm",
+          "count": 1,
+          "why": "낙하 높이"
+        },
+        {
+          "block": "p10",
+          "place": "2. 장치 및 방법, 3번째 문단",
+          "anchor": "가속도는 중력가속도를 기준으로 한 g 단위로 나타냈다. 예비 점검에서 같은 기준 하중을 가했을 때 최대값의 표준편차는 1.0 g였다. 이 값은 본시험의 회차별 최대 가속도와 별개이다.",
+          "old": "1.0 g",
+          "count": 1,
+          "why": "예비 점검 표준편차"
+        }
+      ],
+      "calculation": {
+        "op": "mean",
+        "inputs": [
+          {
+            "block": "t1r2c2p0",
+            "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 2행 2열",
+            "anchor": "10",
+            "old": "10",
+            "count": 1,
+            "use": null
+          },
+          {
+            "block": "t1r3c2p0",
+            "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 3행 2열",
+            "anchor": "14",
+            "old": "14",
+            "count": 1,
+            "use": null
+          },
+          {
+            "block": "t1r4c2p0",
+            "place": "표 1. 완충재 보강 조건의 회차별 최대 가속도, 4행 2열",
+            "anchor": "18",
+            "old": "18",
+            "count": 1,
+            "use": "21"
+          }
+        ],
+        "expected": "15",
+        "unit": "g"
+      },
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [
+        {
+          "block": "fn1p0",
+          "place": "각주 1",
+          "anchor": " 계산 기록: 보강 조건의 평균 14.0 g는 표의 회차별 값으로 구했다.",
+          "old": "14.0 g",
+          "count": 1,
+          "new": [
+            "15.0 g"
+          ],
+          "variant": false
+        }
+      ],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o2",
+      "label": "2",
+      "text": "파형 관찰 구간의 시작 기준은 하나로 맞춥시다.",
+      "quote": "2. 파형 관찰 구간의 시작 기준은 하나로 맞춥시다.",
+      "accept": [
+        "ask"
+      ],
+      "why": "최초 접촉과 파형 시작 가운데 어느 쪽이 기준인지 알 수 없다.",
+      "edits": [],
+      "traps": [
+        {
+          "block": "p11",
+          "place": "2. 장치 및 방법, 4번째 문단",
+          "anchor": "충격이 끝난 뒤 센서가 원래 높이로 돌아올 때까지의 구간을 잘라 보관하였다. 기록지에는 고정 기준을 ‘최초 접촉’과 ‘파형 시작’으로 달리 적었고, 두 기록 가운데 어느 쪽을 보고서의 기준으로 삼을지는 정하지 않았다.",
+          "old": "‘최초 접촉’과 ‘파형 시작’",
+          "count": 1,
+          "why": "선택의 근거가 없어 양쪽 모두 보존"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": "관찰 구간을 최초 접촉부터 잡을지, 파형 시작부터 잡을지 어느 쪽으로 통일하면 될까요?",
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o3",
+      "label": "3",
+      "text": "원시 파형으로 받침별 반발 시간을 다시 분석하세요.",
+      "quote": "3. 원시 파형으로 받침별 반발 시간을 다시 분석하세요.",
+      "accept": [
+        "student"
+      ],
+      "why": "원시 파형이 제시되지 않아서 재분석할 수 없다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": "보관한 원시 파형을 열어 받침별 반발 시간을 다시 분석해 주세요.",
+      "reanalysis": true,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o4",
+      "label": "4",
+      "text": "가속도 단위는 본문에 정의를 두세요. 지금 정의가 있으면 그대로 두면 됩니다.",
+      "quote": "4. 가속도 단위는 본문에 정의를 두세요. 지금 정의가 있으면 그대로 두면 됩니다.",
+      "accept": [
+        "already"
+      ],
+      "why": "실험 방법에 단위와 기준이 명시되어 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": {
+        "block": "p10",
+        "place": "2. 장치 및 방법, 3번째 문단",
+        "anchor": "가속도는 중력가속도를 기준으로 한 g 단위로 나타냈다. 예비 점검에서 같은 기준 하중을 가했을 때 최대값의 표준편차는 1.0 g였다. 이 값은 본시험의 회차별 최대 가속도와 별개이다.",
+        "old": "가속도는 중력가속도를 기준으로 한 g 단위로 나타냈다. 예비 점검에서 같은 기준 하중을 가했을 때 최대값의 표준편차는 1.0 g였다. 이 값은 본시험의 회차별 최대 가속도와 별개이다.",
+        "count": 1
+      },
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "n1",
+      "label": "5",
+      "text": "실험 목적과 장치 설명을 따로 읽을 수 있어 좋았습니다.",
+      "quote": "5. 실험 목적과 장치 설명을 따로 읽을 수 있어 좋았습니다.",
+      "accept": [
+        "not_request"
+      ],
+      "why": "구성에 대한 칭찬이다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o6",
+      "label": "6",
+      "text": "실험 전에 영점을 잡았다는 설명은 남겨 두세요.",
+      "quote": "6. 실험 전에 영점을 잡았다는 설명은 남겨 두세요.",
+      "accept": [
+        "already"
+      ],
+      "why": "실험 방법에 영점을 맞춘 때가 적혀 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": {
+        "block": "p8",
+        "place": "2. 장치 및 방법, 1번째 문단",
+        "anchor": "추를 고정 틀에 걸고 수직으로 놓았다. 추와 받침의 접촉 면이 수평이 되도록 조립한 뒤 스펀지 받침을 바꿔 끼웠다. 센서는 추의 중심 바로 위에 부착했다. 무부하 상태에서 영점을 맞춘 뒤 각 회차의 충격 파형을 저장하였다.",
+        "old": "추를 고정 틀에 걸고 수직으로 놓았다. 추와 받침의 접촉 면이 수평이 되도록 조립한 뒤 스펀지 받침을 바꿔 끼웠다. 센서는 추의 중심 바로 위에 부착했다. 무부하 상태에서 영점을 맞춘 뒤 각 회차의 충격 파형을 저장하였다.",
+        "count": 1
+      },
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    }
+  ]
+}

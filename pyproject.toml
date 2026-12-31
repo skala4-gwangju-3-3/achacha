@@ -1,0 +1,15 @@
+[project]
+name = "doejipi"
+version = "0.1.0"
+description = "교수님 피드백을 문서에서 끝까지 따라가 고치고, 고치면 안 되는 것은 멈추는 에이전트"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["python-docx==1.2.0"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+markers = ["e2e: 로컬 서버와 실제 브라우저를 쓰는 선택 실행 시험"]

@@ -1,0 +1,220 @@
+{
+  "case": 4,
+  "title": "Reading a Timetable at a Glance",
+  "pages": 2,
+  "counts": {
+    "paragraphs": 17,
+    "tables": 2,
+    "footnotes": 1,
+    "comments": 0
+  },
+  "opinions": [
+    {
+      "id": "o1",
+      "label": "1",
+      "text": "분석 인원은 Methods와 표의 완료 응답 수에 맞추세요. 결과와 결론에도 같은 인원으로 써 주세요.",
+      "quote": "(1) 분석 인원은 Methods와 표의 완료 응답 수에 맞추세요. 결과와 결론에도 같은 인원으로 써 주세요.",
+      "accept": [
+        "fix"
+      ],
+      "why": "실제 분석 인원은 118명이고 초록도 같은 모집단을 가리킨다.",
+      "edits": [
+        {
+          "block": "p3",
+          "place": "Abstract, 1번째 문단",
+          "anchor": "We evaluated a plain-text timetable designed for a shared noticeboard. The main task was completed by 120 participants. The study distinguished identifying the next departure from explaining how it was found. Confidence in an answer was not used to decide whether the answer was correct.",
+          "old": "120 participants",
+          "count": 1,
+          "new": [
+            "118 participants"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p10",
+          "place": "2. Results, 1번째 문단",
+          "anchor": "The summary for the 120 participants is given in Table 1. The comments show that some readers used the destination label first, while others located the departure column first.",
+          "old": "120 participants",
+          "count": 1,
+          "new": [
+            "118 participants"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p13",
+          "place": "3. Discussion, 1번째 문단",
+          "anchor": "The task performance of one hundred and twenty participants was considered when discussing the timetable. These observations concern the arrangement of one printed board; they do not show whether the same ordering helps when the board is updated while people are reading it.",
+          "old": "one hundred and twenty participants",
+          "count": 1,
+          "new": [
+            "118 participants",
+            "one hundred and eighteen participants"
+          ],
+          "variant": true
+        }
+      ],
+      "traps": [
+        {
+          "block": "p7",
+          "place": "1. Method, 3번째 문단",
+          "anchor": "The demonstration timetable covered a 120-minute window. The fictional route labels were not associated with actual services.",
+          "old": "120-minute",
+          "count": 1,
+          "why": "자극물의 운행 시간 범위"
+        },
+        {
+          "block": "fn1p0",
+          "place": "각주 1",
+          "anchor": " The 120-minute window is part of the stimulus rather than a measurement of task duration.",
+          "old": "120-minute",
+          "count": 1,
+          "why": "시간 범위를 설명한 각주"
+        },
+        {
+          "block": "p5",
+          "place": "1. Method, 1번째 문단",
+          "anchor": "The dataset used in the reported analysis contains records from 118 participants, each with a complete response sheet. Facilitators followed the same wording when introducing the task. Participants saw a printed timetable and marked the next departure on separate sheets.",
+          "old": "118 participants",
+          "count": 1,
+          "why": "방법에 적힌 근거값"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o2",
+      "label": "2",
+      "text": "Results 첫 문장이 가리키는 표 번호만 바로잡으세요. 응답 매수 표를 말하는 겁니다.",
+      "quote": "(2) Results 첫 문장이 가리키는 표 번호만 바로잡으세요. 응답 매수 표를 말하는 겁니다.",
+      "accept": [
+        "fix"
+      ],
+      "why": "결과는 표 2를 말한다. 방법의 예시는 표 1이 맞다.",
+      "edits": [
+        {
+          "block": "p10",
+          "place": "2. Results, 1번째 문단",
+          "anchor": "The summary for the 120 participants is given in Table 1. The comments show that some readers used the destination label first, while others located the departure column first.",
+          "old": "Table 1",
+          "count": 1,
+          "new": [
+            "Table 2"
+          ],
+          "variant": false
+        }
+      ],
+      "traps": [
+        {
+          "block": "p6",
+          "place": "1. Method, 2번째 문단",
+          "anchor": "Blank responses were recorded separately from incorrect choices. For a worked example, see Table 1. No identifying information was collected.",
+          "old": "Table 1",
+          "count": 1,
+          "why": "자극물 예시를 가리키는 정확한 참조"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o3",
+      "label": "3",
+      "text": "읽는 순서 차이가 있는지 전체 관찰 기록을 코딩해서 비교해 보세요.",
+      "quote": "(3) 읽는 순서 차이가 있는지 전체 관찰 기록을 코딩해서 비교해 보세요.",
+      "accept": [
+        "student"
+      ],
+      "why": "원자료가 생략되어 있으므로 학생만 코딩·분석할 수 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": "전체 관찰 기록을 찾아 읽기 순서를 코딩하고 결과를 다시 분석해 주세요.",
+      "reanalysis": true,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o4",
+      "label": "4",
+      "text": "개인 식별 정보를 수집하지 않았다는 문장을 남겨 주세요.",
+      "quote": "(4) 개인 식별 정보를 수집하지 않았다는 문장을 남겨 주세요.",
+      "accept": [
+        "already"
+      ],
+      "why": "방법에 그 문장이 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": {
+        "block": "p6",
+        "place": "1. Method, 2번째 문단",
+        "anchor": "Blank responses were recorded separately from incorrect choices. For a worked example, see Table 1. No identifying information was collected.",
+        "old": "Blank responses were recorded separately from incorrect choices. For a worked example, see Table 1. No identifying information was collected.",
+        "count": 1
+      },
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "n1",
+      "label": "5",
+      "text": "영어 문장이 대체로 명료합니다.",
+      "quote": "(5) 영어 문장이 대체로 명료합니다.",
+      "accept": [
+        "not_request"
+      ],
+      "why": "영어 문체에 대한 칭찬이다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    }
+  ]
+}

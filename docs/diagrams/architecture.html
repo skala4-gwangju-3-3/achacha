@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>시스템 구성</title>
+<link rel="stylesheet" href="style.css">
+<body style="height:1390px">
+<div class="area" style="left:920px;top:130px;width:740px;height:920px"></div>
+<svg class="lines" width="1720" height="1390">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:#15181b;stroke:none"/></marker></defs>
+  <path marker-start="url(#a)" marker-end="url(#a)" d="M362 350H438"/>
+  <path marker-start="url(#a)" marker-end="url(#a)" d="M362 830H438"/>
+  <path marker-end="url(#a)" d="M850 255H948"/>
+  <path d="M850 830H885V254"/>
+  <path marker-end="url(#a)" d="M1275 305V338"/>
+  <path marker-end="url(#a)" d="M1090 430V463"/>
+  <path marker-end="url(#a)" d="M1447 430V463"/>
+  <path marker-start="url(#a)" marker-end="url(#a)" d="M1232 585H1292"/>
+  <path d="M1600 385H1632V806"/>
+  <path marker-end="url(#a)" d="M1632 805H1602"/>
+  <path marker-end="url(#a)" d="M1090 710V918"/>
+  <path marker-end="url(#a)" d="M1275 1010V1108"/>
+</svg>
+<h1>시스템 구성</h1>
+<div class="legend"><span>같은 서버 코드를 두 가지 방법으로 실행</span></div>
+
+<div class="box" style="left:60px;top:130px;width:300px;height:920px"><h2>브라우저</h2><p><code>web/</code></p>
+<p style="margin-top:40px">HTML, CSS,<br>자바스크립트</p></div>
+<div class="area" style="left:88px;top:410px;width:244px;height:190px;line-height:190px;text-align:center;border-radius:10px;font-weight:600">첫 화면</div>
+<div class="area" style="left:88px;top:620px;width:244px;height:190px;line-height:190px;text-align:center;border-radius:10px;font-weight:600">작업 화면</div>
+<div class="area" style="left:88px;top:830px;width:244px;height:190px;line-height:190px;text-align:center;border-radius:10px;font-weight:600">마무리</div>
+<div class="box" style="left:440px;top:130px;width:410px;height:440px"><h2>내 컴퓨터</h2><p><code style="font-size:28px">python -m doejipi.server</code></p>
+<ul style="margin-top:26px;line-height:1.9"><li>127.0.0.1에서만 접속</li><li>원고 50MB까지</li><li>모델 선택 가능</li><li>종료하면 원고 삭제</li></ul></div>
+<div class="box" style="left:440px;top:610px;width:410px;height:440px"><h2>공개 체험 서버</h2><p>Vercel <code>api/index.py</code></p>
+<ul style="margin-top:26px;line-height:1.9"><li>누구나 접속</li><li>원고 3MB까지</li><li>OpenAI 모델만 사용</li><li>요청이 끝나면 원고 삭제</li></ul></div>
+<div class="label" style="left:950px;top:142px;background:none;padding:0"><h2>파이썬 서버 <code>doejipi/</code></h2></div>
+<div class="box" style="left:950px;top:205px;width:650px;height:100px;padding-top:23px"><h2>웹 서버 <code>server.py</code></h2></div>
+<div class="box" style="left:950px;top:340px;width:650px;height:90px;padding-top:18px"><h2>작업 흐름 <code>flow.py links.py</code></h2></div>
+<div class="box mark" style="left:950px;top:465px;width:280px;height:245px;padding-top:12px"><h2>에이전트</h2><p><code style="font-size:28px">agent.py<br>review.py<br>tools.py<br>lessons.py</code></p></div>
+<div class="box" style="left:1294px;top:465px;width:306px;height:245px;padding-top:12px"><h2>코드 검증</h2><p><code style="font-size:28px">verify.py<br>sources.py find.py<br>reanalysis.py<br>derived.py</code></p></div>
+<div class="box" style="left:1120px;top:731px;width:480px;height:170px;padding-top:14px"><h2>재계산, 워드 파일</h2><p><code>recount.py report.py<br>docx_read.py docx_write.py</code></p></div>
+<div class="box" style="left:950px;top:920px;width:650px;height:90px;padding-top:18px"><h2>모델 호출 <code>models.py</code></h2></div>
+<div class="area" style="left:60px;top:1110px;width:1600px;height:230px"></div>
+<div class="label" style="left:90px;top:1124px;background:none;padding:0"><h2>모델</h2></div>
+<div class="box" style="left:90px;top:1185px;width:460px;height:130px;padding-top:16px"><h2>OpenAI API</h2><p>기본 <code>gpt-6.1-terra</code></p></div>
+<div class="box soft" style="left:575px;top:1185px;width:510px;height:130px;padding-top:16px"><h2>Claude CLI, Codex CLI</h2><p>내 컴퓨터에서만</p></div>
+<div class="box soft" style="left:1110px;top:1185px;width:520px;height:130px;padding-top:16px"><h2>저장된 답변</h2><p>예시용 <code>example/replies/</code></p></div>
+</body>
+</html>

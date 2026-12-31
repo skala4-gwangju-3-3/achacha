@@ -1,0 +1,1 @@
+{"model": "gpt-6.1-terra", "settings": {"via": "codex-cli", "effort": "medium", "timeout": 600}, "tag": "", "reply": {"text": "{\"note\":\"초록과 표의 사용 전후 평균으로 계산한 감소율과 수정 범위를 확인했습니다.\",\"objections\":[]}", "usage": {"input": 6069, "cached": 0, "cache_write": 0, "output": 32}, "seconds": 5.366094707511365, "cost": 0.006229, "replayed": false}}

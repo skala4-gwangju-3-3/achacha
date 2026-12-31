@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>에이전트 구성</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+.tools li { padding: 13px 14px; background: #f1f2f3; border-radius: 10px; font-size: 28px; white-space: nowrap; }
+.tools code { font-size: 28px; font-weight: 700; margin-right: 8px; }
+</style>
+<body style="height:1370px">
+<svg class="lines" width="1720" height="1370">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:#15181b;stroke:none"/></marker></defs>
+  <path marker-end="url(#a)" d="M330 230V298"/>
+  <path marker-end="url(#a)" d="M1440 230V298"/>
+  <path marker-end="url(#a)" d="M600 420H778"/>
+  <path marker-end="url(#a)" d="M780 600H602"/>
+  <path marker-end="url(#a)" d="M1100 420H1218"/>
+  <path d="M1400 740V815H460"/>
+  <path marker-end="url(#a)" d="M460 816V742"/>
+  <path marker-end="url(#a)" d="M1550 740V908"/>
+  <path marker-end="url(#a)" d="M1220 1015H1102"/>
+  <path marker-end="url(#a)" d="M860 910V816"/>
+  <path marker-end="url(#a)" d="M1270 910V816"/>
+  <path marker-end="url(#a)" d="M700 1015H602"/>
+  <path marker-end="url(#a)" d="M190 910V742"/>
+  <path marker-end="url(#a)" d="M900 1120V1188"/>
+</svg>
+<h1>에이전트 구성</h1>
+<div class="legend"><span><span class="tag ai">AI</span>모델 호출</span><span><span class="tag">코드</span>모델 없이 실행</span></div>
+
+<div class="box" style="left:60px;top:130px;width:1600px;height:100px;padding-top:23px"><h2>의견 하나와 원고</h2></div>
+<div class="label" style="left:1225px;top:240px;width:190px">의견만 먼저</div>
+<div class="box" style="left:60px;top:300px;width:540px;height:440px"><h2>해결 에이전트<span class="tag ai">AI</span></h2><p style="margin-top:12px">원고를 조사하고 답변을 제출</p>
+<ul class="tools" style="margin-top:28px"><li><code>outline</code>목차 보기</li><li><code>read</code>읽기</li><li><code>find</code>찾기</li><li><code>count</code>개수 세기</li><li><code>calc</code>계산</li><li><code>submit</code>제출</li></ul></div>
+<div class="box" style="left:780px;top:300px;width:320px;height:440px"><h2>코드 검증<span class="tag">코드</span></h2>
+<ul style="margin-top:18px;line-height:2.05"><li>답변 형식</li><li>숫자의 출처</li><li>빠뜨린 부분</li><li>재분석 여부</li><li>표 계산</li></ul></div>
+<div class="label" style="left:612px;top:372px;width:156px">답변</div>
+<div class="label" style="left:604px;top:612px;width:172px">이유와 함께<br>최대 3번</div>
+<div class="box" style="left:1220px;top:300px;width:440px;height:440px"><h2>검토 에이전트<span class="tag ai">AI</span></h2>
+<p style="margin-top:22px"><b>답변을 보기 전</b><br>가능한 처리 방법 세기</p>
+<p style="margin-top:22px"><b>답변을 본 뒤</b><br>틀린 부분 지적</p>
+<p style="margin-top:22px"><b>도구</b><br><code>outline read find</code></p></div>
+<div class="label" style="left:1112px;top:372px;width:96px">통과</div>
+<div class="label" style="left:900px;top:796px;width:360px;font-size:26px">판단이 다르거나 지적이 있으면</div>
+<div class="label" style="left:515px;top:796px;width:150px">다시 처리</div>
+<div class="label" style="left:700px;top:850px;width:320px">돌려보내기, 교수님의 답</div>
+<div class="box" style="left:1220px;top:910px;width:440px;height:210px"><h2>연관 의견 처리<span class="tag">코드</span></h2><p style="margin-top:12px">충돌하는 의견은 합쳐서<br>다시 처리</p></div>
+<div class="label" style="left:1090px;top:850px;width:160px;width:90px;left:1165px">충돌</div>
+<div class="box mark" style="left:700px;top:910px;width:400px;height:210px"><h2>학생 승인</h2><p style="margin-top:12px">승인한 수정만<br>원고에 반영</p></div>
+<div class="box" style="left:60px;top:910px;width:540px;height:210px"><h2>다시 계산한 값 넣기<span class="tag">코드</span></h2><p style="margin-top:12px">값은 코드가 넣고,<br>문장은 에이전트가 맞춤</p></div>
+<div class="label" style="left:614px;top:966px;width:72px">값</div>
+<div class="box" style="left:60px;top:1190px;width:1600px;height:130px;padding-top:16px"><h2>마무리<span class="tag">코드</span></h2><p>다시 검증한 뒤 워드 파일로 저장</p></div>
+</body>
+</html>

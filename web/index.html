@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아차차</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="help.css">
+<script type="module" src="theme.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="hero.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" id="home" href="/" aria-label="아차차 처음 화면으로"><img src="assets/icon.png" alt="" width="31" height="28"><span data-name>아차차</span></a>
+  <div class="bar-file" id="bar-file" hidden></div>
+  <div class="bar-status" id="bar-status" role="status" aria-live="polite"></div>
+  <button class="text-btn" id="skip" type="button" hidden>과정 건너뛰기</button>
+  <div class="bar-actions" id="bar-actions" hidden>
+    <button class="btn quiet" id="memory" type="button" aria-label="기억한 것" data-tooltip hidden><span id="memory-count"></span></button>
+    <button class="btn quiet" id="erase" type="button">지우고 처음으로</button>
+    <button class="btn line" id="to-finish" type="button" disabled>마무리</button>
+  </div>
+</header>
+
+<main id="start" class="start">
+  <section class="begin" aria-labelledby="start-title">
+    <div class="start-brand">
+      <img class="logo" src="assets/logo.png" alt="아차차" width="295" height="96">
+      <button id="help" type="button" aria-label="사용 안내" aria-haspopup="dialog" aria-controls="help-dialog" data-tooltip>
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="17" cy="17" r="15.8"/><path d="M12.5 12a4.5 4.5 0 0 1 9 0c0 3.2-4.5 3.7-4.5 6.7v.3"/><circle cx="17" cy="24" r="1" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </div>
+    <h1 id="start-title">교수님 피드백, 놓친 곳 없이</h1>
+    <p class="lead"><span>원고 전체에서 고칠 곳과 그대로 둘 곳을 찾습니다.</span> <span>승인한 것만 워드 파일에 반영합니다.</span></p>
+
+    <div class="try">
+      <button class="btn main" type="button" id="example" hidden>예시로 먼저 보기</button>
+    </div>
+
+    <section class="steps" id="steps" aria-labelledby="steps-title" hidden>
+      <h2 id="steps-title">이렇게 진행됩니다</h2>
+      <ol>
+        <li><span class="num" aria-hidden="true">1</span><b>원고와 교수님 피드백을 올립니다</b><span>원고에 달린 워드 메모도 함께 읽습니다.</span></li>
+        <li><span class="num" aria-hidden="true">2</span><b>고칠 곳과 그대로 둘 곳을 나눕니다</b><span><span class="phrase">원고를 끝까지 살펴보고,</span> <span class="phrase">그대로 두는 곳은 까닭을 적습니다.</span></span></li>
+        <li><span class="num" aria-hidden="true">3</span><b>승인한 것만 워드 파일에 들어갑니다</b><span>변경 내용 추적으로 남아 하나씩 되돌릴 수 있습니다.</span></li>
+      </ol>
+    </section>
+    <section class="intake" aria-labelledby="intake-title">
+      <div class="intake-head">
+        <h2 id="intake-title">내 원고로 시작하기</h2>
+        <label class="resume" id="resume">이어하기 파일 열기<input id="resume-file" type="file" accept=".doejipi"></label>
+      </div>
+      <p class="error" id="form-error" role="alert" hidden></p>
+      <p class="only-example" id="only-example" hidden><span>지금은 예시만 볼 수 있습니다.</span> <span id="only-example-how"><span class="phrase">내 원고로 해 보려면</span> <span class="phrase">README의 「내 원고로 실행하기」를 따라</span> <span class="phrase">서버에 키를 설정해 주세요.</span></span></p>
+      <form id="form" novalidate aria-labelledby="intake-title">
+        <label class="drop" id="drop" for="file">
+          <svg aria-hidden="true"><use href="#i-word"/></svg>
+          <span id="drop-name">원고 고르기</span>
+          <small id="drop-help">워드 파일(.docx)</small>
+          <input id="file" type="file" accept=".docx" aria-describedby="drop-help">
+        </label>
+        <div class="field">
+          <label for="feedback">교수님 피드백</label>
+          <textarea id="feedback" rows="2" placeholder="받은 피드백을 그대로 붙여 넣으세요."></textarea>
+          <div id="feedback-meta" hidden>
+            <p class="error" id="feedback-error" role="alert"></p>
+            <p id="feedback-count"></p>
+          </div>
+        </div>
+        <p class="public-note" id="public-note" hidden>공개 체험 서버입니다. 올린 원고는 이 서버와 OpenAI로 전송되고 잠시 뒤 지워집니다. 개인정보가 든 원고는 올리지 말고, 내려받아 내 컴퓨터에서 쓰세요.</p>
+        <div>
+          <label class="consent"><input id="consent" type="checkbox"><span id="consent-text"></span></label>
+          <p class="error" id="consent-error" role="alert"></p>
+        </div>
+        <button class="btn line" type="submit" id="submit">피드백 반영 시작</button>
+      </form>
+    </section>
+  </section>
+
+  <section class="trace" id="trace" aria-labelledby="trace-title">
+    <div class="trace-view" id="trace-view">
+      <div class="trace-sheet" id="trace-sheet"><img src="assets/page.svg" alt="예시 원고. 교내 식당 줄 안내 앱의 설계와 사용자 평가 보고서" width="476" height="1272" draggable="false"></div>
+    </div>
+    <svg class="trace-line" id="trace-line" aria-hidden="true"><path/></svg>
+    <div class="trace-notes">
+      <p class="trace-ask"><span class="num" aria-hidden="true">1</span><span><span>분석 인원이 표와 본문이 다릅니다.</span> <span>표에 맞추세요.</span></span></p>
+      <div class="trace-head">
+        <h2 id="trace-title">120이 나온 네 곳 가운데 <br>두 곳만 고칩니다</h2>
+        <button class="text-btn" id="trace-play" type="button" hidden>멈추기</button>
+      </div>
+      <ol class="trace-stops" id="trace-stops">
+        <li data-pose="found" data-say="표 1의 합계에 맞춰|118명으로 고쳤어요."><button type="button"><span class="trace-at">초록</span><span class="trace-said">학생 <del>120명</del></span><span class="trace-did">고침</span></button></li>
+        <li data-pose="point" data-say="같은 120이어도|시간이라서 그대로 뒀어요."><button type="button"><span class="trace-at">2.2 설문</span><span class="trace-said">점심시간 120분</span><span class="trace-did">그대로</span></button></li>
+        <li data-pose="point" data-say="같은 120이어도|설문지 수라서 그대로 뒀어요."><button type="button"><span class="trace-at">2.2 설문</span><span class="trace-said">설문지 120부</span><span class="trace-did">그대로</span></button></li>
+        <li data-pose="point" data-say="고칠 값은 표 1의 이 합계에서|가져왔어요."><button type="button"><span class="trace-at">표 1</span><span class="trace-said">합계 118</span><span class="trace-did">근거</span></button></li>
+        <li data-pose="found" data-say="한글로 쓴 수도 찾아서|118명으로 고쳤어요."><button type="button"><span class="trace-at">4. 결론</span><span class="trace-said">학생 <del>백이십 명</del></span><span class="trace-did">고침</span></button></li>
+      </ol>
+      <div class="talk">
+        <p class="bubble" id="trace-say"><span><span class="phrase">표 1의 합계에 맞춰</span> <span class="phrase">118명으로 고쳤어요.</span></span></p>
+        <img id="trace-bear" src="assets/hero-found.png" alt="" width="456" height="454">
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="work" class="work" hidden>
+  <nav class="opinions" id="opinions-panel" aria-label="교수님 의견">
+    <h1 id="opinions-title" tabindex="-1">교수님 의견</h1>
+    <button class="ops-turn" id="ops-prev" type="button" aria-label="앞 의견 보기" data-tooltip hidden><svg aria-hidden="true"><use href="#i-prev"/></svg><span aria-hidden="true"></span></button>
+    <ol id="opinions"></ol>
+    <button class="ops-turn" id="ops-next" type="button" aria-label="다음 의견 보기" data-tooltip hidden><svg aria-hidden="true"><use href="#i-next"/></svg><span aria-hidden="true"></span></button>
+    <div id="praise"></div>
+  </nav>
+  <div class="map" role="group" aria-label="고른 의견이 원고에서 닿은 자리">
+    <div class="map-view" id="map-view"></div>
+    <ul class="map-counts" id="map-counts"></ul>
+  </div>
+  <section class="desk" id="desk" aria-label="원고" tabindex="0">
+    <div class="notice" id="unread" hidden></div>
+    <article class="paper" id="paper"></article>
+  </section>
+  <aside class="detail" id="detail" aria-label="고른 의견">
+    <div class="detail-body" id="detail-body"></div>
+    <div class="detail-act" id="detail-act" hidden></div>
+    <div class="value-sheet" id="value-sheet" hidden></div>
+  </aside>
+</main>
+
+<main id="finish" class="finish" hidden>
+  <div class="finish-desk">
+    <article class="finish-paper">
+      <h1 id="finish-title" tabindex="-1"></h1>
+      <p id="finish-lead"></p>
+      <div class="fate-head" aria-hidden="true"><span>교수님 의견</span><span class="reach-head"><span>원고 처음</span><span>끝</span></span><span>결과</span></div>
+      <ol id="finish-rows"></ol>
+      <p id="finish-praise"></p>
+      <div class="finish-rest"><section id="finish-asks"></section><section id="finish-todos"></section></div>
+    </article>
+  </div>
+  <aside class="finish-files" id="finish-files" aria-label="파일"></aside>
+</main>
+
+<nav class="views" id="views" aria-label="화면 바꾸기" hidden>
+  <button type="button" data-to="list">의견</button><button type="button" data-to="paper">원고</button><button type="button" data-to="detail">판단</button>
+</nav>
+
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="help-head">
+    <h2 id="help-title">사용 안내</h2>
+    <button class="btn quiet" id="help-close" type="button" aria-label="닫기" data-tooltip><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="help-tabs" role="tablist" aria-labelledby="help-title">
+    <button id="help-guide-tab" type="button" role="tab" aria-selected="true" aria-controls="help-guide" autofocus>따라 하기</button>
+    <button id="help-screen-tab" type="button" role="tab" aria-selected="false" aria-controls="help-screen" tabindex="-1">화면 읽기</button>
+    <button id="help-faq-tab" type="button" role="tab" aria-selected="false" aria-controls="help-faq" tabindex="-1">궁금한 것</button>
+  </div>
+  <section id="help-guide" role="tabpanel" aria-labelledby="help-guide-tab" tabindex="0">
+    <div class="help-stage">
+      <div class="help-scene" aria-hidden="false">
+        <div class="help-preview" aria-hidden="true" inert>
+          <div class="help-mini help-upload">
+            <div class="drop"><svg aria-hidden="true"><use href="#i-word"/></svg><span>캡스톤_보고서.docx</span></div>
+            <div class="field"><b>교수님 피드백</b><p><span class="phrase">분석 인원이 표와 본문이 다릅니다.</span> <span class="phrase">표에 맞추세요.</span></p></div>
+            <div class="help-upload-agree"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg> 보내는 데 동의합니다.</div>
+            <span class="btn main">피드백 반영 시작</span>
+          </div>
+        </div>
+        <div class="help-story">
+          <p class="help-count">1/5</p>
+          <h3>원고와 교수님 피드백을 올립니다</h3>
+          <p class="sr">「원고 고르기」로 워드 파일을 열고 피드백을 붙여 넣습니다. 동의한 뒤 「피드백 반영 시작」을 누릅니다.</p>
+          <div class="talk">
+            <p class="bubble"><span><span class="phrase">받은 피드백을 그대로 붙여 넣으세요.</span> <span class="phrase">해결하지 않은 워드 메모도 읽어요.</span></span></p>
+            <img src="assets/bear-hello.png" alt="" width="456" height="454">
+          </div>
+        </div>
+      </div>
+      <div class="help-scene" aria-hidden="true">
+        <div class="help-preview" aria-hidden="true" inert>
+          <div class="help-mini help-manuscript">
+            <div class="help-paper-row"><span class="help-paper-text">학생 <del>120명</del> <ins>118명</ins></span><span class="trace-did">고침</span></div>
+            <div class="help-paper-row"><span class="help-paper-text"><span class="help-keep">점심시간 120분</span> 동안</span><span class="trace-did">그대로</span></div>
+            <div class="help-paper-row"><span class="help-paper-text">표 1 <mark>합계 118</mark></span><span class="trace-did">근거</span></div>
+          </div>
+        </div>
+        <div class="help-story">
+          <p class="help-count">2/5</p>
+          <h3>의견마다 원고 전체를 살핍니다</h3>
+          <p class="sr">예: 학생 120명은 118명으로 고치고, 점심시간 120분은 그대로 둡니다. 근거는 표 1의 합계 118입니다.</p>
+          <div class="talk">
+            <p class="bubble"><span><span class="phrase">같은 값도 고칠 곳과 둘 곳을 나눠요.</span> <span class="phrase">그대로 두는 곳엔 까닭을 적어요.</span></span></p>
+            <img src="assets/hero-found.png" alt="" width="456" height="454">
+          </div>
+        </div>
+      </div>
+      <div class="help-scene" aria-hidden="true">
+        <div class="help-preview" aria-hidden="true" inert>
+          <div class="help-mini help-opinions">
+            <div class="op" aria-current="true"><span class="num">1</span><b class="op-state">2곳 고침, 승인 전</b><span class="op-text">분석 인원을 표에 맞추세요.</span></div>
+            <div class="op"><span class="num">2</span><b class="op-state">이미 반영됨, 확인 전</b><span class="op-text">설문 방법을 적으세요.</span></div>
+            <div class="op"><span class="num">3</span><b class="op-state hand">교수님께 여쭤보기</b><span class="op-text">만족도 기준을 통일하세요.</span></div>
+            <div class="op"><span class="num">4</span><b class="op-state hand">직접 할 일</b><span class="op-text">참고문헌을 더 찾아보세요.</span></div>
+          </div>
+        </div>
+        <div class="help-story">
+          <p class="help-count">3/5</p>
+          <h3>의견을 어떻게 처리할지 나눕니다</h3>
+          <p class="sr">예시 카드에 적힌 상태: 「2곳 고침, 승인 전」, 「이미 반영됨, 확인 전」, 「교수님께 여쭤보기」, 「직접 할 일」.</p>
+          <div class="talk">
+            <p class="bubble"><span><span class="phrase">없는 내용은 지어내지 않아요.</span> <span class="phrase">여쭤볼 것이나 직접 할 일로 남겨요.</span></span></p>
+            <img src="assets/bear-asking.png" alt="" width="456" height="454">
+          </div>
+        </div>
+      </div>
+      <div class="help-scene" aria-hidden="true">
+        <div class="help-preview" aria-hidden="true" inert>
+          <div class="help-mini help-decisions">
+            <div class="help-mock-card">
+              <b>이렇게 고칩니다</b>
+              <div class="help-mock-actions"><span class="btn main">승인하기</span><span class="btn quiet">돌려보내기</span><span class="btn quiet">반영하지 않기</span></div>
+            </div>
+            <div class="help-mock-card">
+              <b>교수님의 답 넣기</b>
+              <div class="help-mock-compose"><b>교수님이 뭐라고 하셨나요?</b><span>받은 답을 그대로 적어 주세요</span><div class="help-mock-actions"><span class="btn main">답을 넣고 이어서 풀기</span><span class="btn quiet">그만두기</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="help-story">
+          <p class="help-count">4/5</p>
+          <h3>하나씩 보고 정합니다</h3>
+          <p class="sr">고칠 내용은 「승인하기」, 「돌려보내기」, 「반영하지 않기」에서 고릅니다. 답을 받았다면 「교수님의 답 넣기」를 눌러 적고 「답을 넣고 이어서 풀기」를 누릅니다.</p>
+          <div class="talk">
+            <p class="bubble"><span><span class="phrase">맞지 않으면 까닭을 적어 돌려보내세요.</span> <span class="phrase">교수님 답을 넣으면 이어서 풀어요.</span></span></p>
+            <img src="assets/bear-pointing.png" alt="" width="456" height="454">
+          </div>
+        </div>
+      </div>
+      <div class="help-scene" aria-hidden="true">
+        <div class="help-preview" aria-hidden="true" inert>
+          <div class="help-mini help-results">
+            <p class="help-files-title">마무리</p>
+            <span class="btn main">승인한 것만 워드 파일로 만들기</span>
+            <div class="help-files">
+              <div class="file"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span><b>수정본</b><small>변경 내용 추적</small></span></div>
+              <div class="file"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><b>수정대조표</b></div>
+              <div class="file"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><b>이어하기 파일</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="help-story">
+          <p class="help-count">5/5</p>
+          <h3>마무리에서 파일을 받습니다</h3>
+          <p class="sr">「승인한 것만 워드 파일로 만들기」를 누르면 수정본과 수정대조표를 받을 수 있습니다. 이어하기 파일도 따로 받을 수 있습니다.</p>
+          <div class="talk">
+            <p class="bubble"><span><span class="phrase">수정본엔 승인한 것만 들어가요.</span> <span class="phrase">워드에서 하나씩 되돌릴 수 있어요.</span></span></p>
+            <img src="assets/hero-good.png" alt="" width="456" height="454">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="help-nav">
+      <div class="help-dots" role="group" aria-label="단계 선택">
+        <button type="button" aria-label="1단계" data-tooltip aria-current="step"></button>
+        <button type="button" aria-label="2단계" data-tooltip></button>
+        <button type="button" aria-label="3단계" data-tooltip></button>
+        <button type="button" aria-label="4단계" data-tooltip></button>
+        <button type="button" aria-label="5단계" data-tooltip></button>
+      </div>
+      <div class="help-actions">
+        <button class="btn line" id="help-prev" type="button" aria-disabled="true">이전</button>
+        <button class="btn main" id="help-next" type="button">다음</button>
+      </div>
+    </div>
+    <span class="help-announcement" role="status"></span>
+  </section>
+  <section id="help-screen" role="tabpanel" aria-labelledby="help-screen-tab" tabindex="0" hidden>
+    <figure class="help-map" aria-hidden="true" inert>
+      <figcaption>작업 화면 <span>넓은 화면 기준</span></figcaption>
+      <div class="help-map-frame">
+        <div class="help-map-bar"><span class="num">4</span><span>기억한 것</span><span>지우고 처음으로</span><b>마무리</b></div>
+        <div class="help-map-op"><span class="num">1</span><b>교수님 의견</b><div class="help-map-cards"><span>2곳 고침, <span class="phrase">승인 전</span></span><span>직접 할 일</span><span>답을 넣을 차례</span></div></div>
+        <div class="help-map-body">
+          <div class="help-map-detail"><b><span class="num">3</span> 판단</b><div class="help-map-change"><strong>고칠 곳 2</strong><span>초록</span><span>전 <del>120명</del></span><span>뒤 <ins>118명</ins></span></div><small>이 답이 나온 과정</small><span class="btn main">승인하기</span></div>
+          <div class="help-map-doc"><b><span class="num">2</span> 원고</b><div class="help-map-paper"><span>학생 <ins>118명</ins></span><span>점심시간 120분</span><small>표 1</small><mark>합계 118</mark><i></i><i></i></div></div>
+        </div>
+      </div>
+    </figure>
+    <div class="help-screen-notes">
+      <section class="help-note">
+        <h3><span class="num" aria-hidden="true">1</span> 의견 — 카드 하나에 의견 하나</h3>
+        <dl class="help-states">
+          <div><dt>정할 차례</dt><dd><span class="op-state">승인 전</span> <span class="op-state">아직 정하지 않음</span> <span class="op-state warn">승인이 풀렸습니다</span> <span class="op-state">지적 1개 남음</span></dd></div>
+          <div><dt>확인할 차례</dt><dd><span class="op-state">이미 반영됨, 확인 전</span> <span class="op-state">확인하지 않음</span></dd></div>
+          <div><dt>내가 할 일</dt><dd><span class="op-state hand">교수님께 여쭤보기</span> <span class="op-state hand">교수님께 여쭤볼 것</span> <span class="op-state hand">답을 넣을 차례</span> <span class="op-state hand">직접 할 일</span> <span class="op-state hand">다시 계산한 값이 필요함</span></dd></div>
+          <div><dt>끝난 것</dt><dd><span class="op-state">승인함</span> <span class="op-state">확인함</span> <span class="op-state">이미 반영됨</span> <span class="op-state">반영하지 않음</span></dd></div>
+          <div><dt>대기·멈춤</dt><dd><span class="op-state wait">차례를 기다리는 중</span> <span class="op-state review">검토를 받는 중</span> 등 / <span class="op-state warn">풀지 못함</span> <span class="op-state warn">멈췄습니다</span></dd></div>
+        </dl>
+      </section>
+      <section class="help-note">
+        <h3><span class="num" aria-hidden="true">2</span> 원고 — 표시의 뜻</h3>
+        <ul class="reach finish-key" id="help-legend"></ul>
+      </section>
+      <section class="help-note">
+        <h3><span class="num" aria-hidden="true">3</span> 판단 — 「고칠 곳」의 자리를 누르면 원고로 이동</h3>
+        <p><span class="phrase">「이 답이 나온 과정」을 보고 고르세요:</span> <span class="phrase">「승인하기」, 「돌려보내기」, 「반영하지 않기」</span></p>
+      </section>
+      <section class="help-note">
+        <h3><span class="num" aria-hidden="true">4</span> 위쪽 띠</h3>
+        <p>「기억한 것」에 저장한 말은 다음 원고를 풀 때 함께 봅니다.</p>
+        <p><span class="phrase">「마무리」에서 결과와 파일을 보고,</span> <span class="phrase">「지우고 처음으로」로 작업을 지워요.</span></p>
+      </section>
+    </div>
+  </section>
+  <section id="help-faq" role="tabpanel" aria-labelledby="help-faq-tab" tabindex="0" hidden>
+    <div class="help-questions" role="group" aria-label="질문 고르기"></div>
+    <div class="help-answer-wrap">
+      <div class="help-answer" tabindex="0" role="region" aria-label="고른 질문의 답" aria-live="polite">
+        <article data-short>
+          <h3>예시로 먼저 보기는 무엇인가요?</h3>
+          <p><span class="phrase">지어낸 원고에 저장해 둔 AI의 답을</span> <span class="phrase">빠르게 다시 보여 줍니다.</span></p>
+          <p>검사와 파일 만들기는 지금 실제로 합니다.</p>
+        </article>
+        <article hidden>
+          <h3>어떤 파일을 올릴 수 있나요?</h3>
+          <p><span class="phrase">워드 파일(.docx)만</span> <span id="help-size" class="phrase">받습니다.</span></p>
+          <p><span class="phrase">한글 파일은 워드로 저장한 뒤</span> <span class="phrase">올려 주세요.</span></p>
+          <p>PDF는 워드 원본을 올려 주세요.</p>
+          <p><span class="phrase">암호는 워드에서 풀고</span> <span class="phrase">.docx로 저장한 뒤</span> <span class="phrase">다시 올려 주세요.</span></p>
+          <p><span class="phrase">변경 내용 추적이 남아 있으면</span> <span class="phrase">워드의 검토 탭에서</span> <span class="phrase">변경 내용을 모두 적용하거나 거부한 뒤</span> <span class="phrase">저장해 다시 올려 주세요.</span></p>
+        </article>
+        <article hidden>
+          <h3>피드백은 어떻게 넣나요?</h3>
+          <p>받은 글을 그대로 붙여 넣으세요.</p>
+          <p>번호가 없어도 의견별로 나눕니다.</p>
+          <p>해결하지 않은 워드 메모도 읽습니다.</p>
+          <p id="help-limits"></p>
+          <p><span class="phrase">칭찬이나 일정 안내는</span> <span class="phrase">「고칠 것이 없는 말씀」으로 따로 보여 줍니다.</span></p>
+        </article>
+        <article data-short hidden>
+          <h3>얼마나 걸리나요?</h3>
+          <p><span class="phrase">재 본 작업은 의견 다섯 개에 약 1분,</span> <span class="phrase">스무 개에 약 4분 걸렸어요.</span></p>
+          <p><span class="phrase">원고의 길이와 의견에 따라</span> <span class="phrase">걸리는 시간은 달라요.</span></p>
+        </article>
+        <article hidden>
+          <h3>잘못 고치면 어떻게 하나요?</h3>
+          <p><span class="phrase">원본은 두고</span> <span class="phrase">승인한 것만 수정본에 넣어요.</span></p>
+          <p><span class="phrase">숫자 출처는</span> <span class="phrase">원고·피드백·계산·입력값이에요.</span></p>
+          <p>「돌려보내기」나 「반영하지 않기」를 누르세요.</p>
+          <p>워드에서 하나씩 되돌릴 수 있어요.</p>
+          <p><b>놓치는 곳이 있을 수 있어요.</b></p>
+          <p>쓰기 전에 수정대조표를 확인해 주세요.</p>
+        </article>
+        <article hidden>
+          <h3>대신 해 주지 않는 것은 무엇인가요?</h3>
+          <p><span class="phrase">새 문단 쓰기, 다시 분석하기, 새 문헌 찾기,</span> <span class="phrase">표에 줄이나 칸 더하기는</span> <span class="phrase">「직접 할 일」로 남겨요.</span></p>
+          <p><span class="phrase">각주·미주·머리글·바닥글이나</span> <span class="phrase">글상자·그림 속 글자는 고치지 않아요.</span></p>
+        </article>
+        <article data-short hidden>
+          <h3>원고는 어디로 가나요?</h3>
+          <p id="help-sends" hidden></p>
+          <p id="help-erase"><span class="phrase">서버를 정상적으로 끄면</span> <span class="phrase">서버에 올라간 원고와 기록이 지워집니다.</span></p>
+        </article>
+        <article data-short hidden>
+          <h3>하다가 멈추고 나중에 이어서 할 수 있나요?</h3>
+          <p>마무리 화면에서 이어하기 파일을 받아 두세요.</p>
+          <p><span class="phrase">첫 화면에서 열면</span> <span class="phrase">하던 작업을 이어서 볼 수 있습니다.</span></p>
+          <p>승인은 다시 눌러야 합니다.</p>
+        </article>
+      </div>
+      <img class="help-faq-bear" src="assets/bear-reading.png" alt="" width="456" height="454">
+    </div>
+  </section>
+</dialog>
+
+<dialog id="lessons" aria-labelledby="lessons-title">
+  <h2 id="lessons-title">기억한 것</h2>
+  <p>다음 원고를 풀 때 에이전트가 함께 봅니다. 이 브라우저에만 저장합니다.</p>
+  <ol id="lesson-list"></ol>
+  <p id="lesson-empty">아직 없습니다. 수정안을 돌려보내면 기억할 말을 제안합니다.</p>
+  <form method="dialog"><button class="btn line">닫기</button></form>
+</dialog>
+
+<dialog id="leave" aria-labelledby="leave-title">
+  <h2 id="leave-title">올린 원고와 결과를 지울까요?</h2>
+  <p>지금까지 승인한 것과 만든 파일도 함께 사라집니다. 필요한 파일은 먼저 받아 두세요.</p>
+  <form method="dialog" class="leave-actions"><button class="btn line" autofocus>취소</button><button class="btn main" value="erase">지우고 처음으로</button></form>
+</dialog>
+
+<svg hidden>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/><path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5"/><path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708z"/></symbol>
+  <symbol id="i-word" viewBox="0 0 16 16"><path d="M5.485 6.879a.5.5 0 1 0-.97.242l1.5 6a.5.5 0 0 0 .967.01L8 9.402l1.018 3.73a.5.5 0 0 0 .967-.01l1.5-6a.5.5 0 0 0-.97-.242l-1.036 4.144-.997-3.655a.5.5 0 0 0-.964 0l-.997 3.655L5.485 6.88z"/><path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2M9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 16 16"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></symbol>
+  <symbol id="i-person" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M14.5 1.5a.5.5 0 0 1 .5.5v4.8a2.5 2.5 0 0 1-2.5 2.5H2.707l3.347 3.346a.5.5 0 0 1-.708.708l-4.2-4.2a.5.5 0 0 1 0-.708l4-4a.5.5 0 1 1 .708.708L2.707 8.3H12.5A1.5 1.5 0 0 0 14 6.8V2a.5.5 0 0 1 .5-.5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M3 1.8h10v12.4H3zM5.5 4.8h5M5.6 8.2h.1M8 8.2h.1M10.4 8.2h.1M5.6 11.2h.1M8 11.2h.1M10.4 11.2h.1"/></symbol>
+  <symbol id="i-read" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M2.5 3.5h11M2.5 6.5h11M2.5 9.5h11M2.5 12.5h7"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M4 2h8v12l-4-3-4 3z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M4 2.5v6.5a3 3 0 0 0 3 3h5M9.5 9.2 12.3 12l-2.8 2.8"/></symbol>
+</svg>
+</body>
+</html>

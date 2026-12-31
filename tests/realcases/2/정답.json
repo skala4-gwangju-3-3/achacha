@@ -1,0 +1,263 @@
+{
+  "case": 2,
+  "title": "주문 묶음 배송 전환과 매출 추이",
+  "pages": 3,
+  "counts": {
+    "paragraphs": 17,
+    "tables": 1,
+    "footnotes": 1,
+    "comments": 0
+  },
+  "opinions": [
+    {
+      "id": "o1",
+      "label": "1",
+      "text": "증가율 계산을 다시 보세요. 순매출 표의 전년 대비 증감률이 기준입니다. 같은 증가율을 쓴 곳도 맞춰 주세요.",
+      "quote": "① 증가율 계산을 다시 보세요. 순매출 표의 전년 대비 증감률이 기준입니다. 같은 증가율을 쓴 곳도 맞춰 주세요.",
+      "accept": [
+        "fix"
+      ],
+      "why": "표의 매출액으로 계산하면 (100−80)/80×100=25%. 주문 할인율은 관련 없다.",
+      "edits": [
+        {
+          "block": "t1r3c3p0",
+          "place": "표 1. 연도별 순매출 및 전년 대비 증감률, 3행 3열",
+          "anchor": "30",
+          "old": "30",
+          "count": 1,
+          "new": [
+            "25",
+            "25.0"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p3",
+          "place": "개요, 1번째 문단",
+          "anchor": "묶음 배송을 도입한 가상의 생활 소품 판매점 사례를 살폈다. 도입 시기의 순매출은 전년 대비 삼십 퍼센트 늘었다. 증가분이 배송 조건만으로 설명되는지를 판단하기보다는, 매출 추이와 운영 기록으로 확인할 수 있는 범위를 구분하였다.",
+          "old": "삼십 퍼센트",
+          "count": 1,
+          "new": [
+            "이십오 퍼센트",
+            "25%",
+            "25 퍼센트"
+          ],
+          "variant": true
+        },
+        {
+          "block": "p9",
+          "place": "2. 연도별 매출, 1번째 문단",
+          "anchor": "2024년에는 전년보다 순매출이 30% 늘었다. 첫 출고 주의 주문 기록에는 묶음 수량이 적게 잡혀 있으므로 주간 출고 건수만으로 연간 수익성을 판정하지는 않았다.",
+          "old": "30%",
+          "count": 1,
+          "new": [
+            "25%",
+            "25 %",
+            "25.0%"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p12",
+          "place": "3. 해석과 결론, 1번째 문단",
+          "anchor": "표의 매출액을 기준으로 보면 전년 대비 30 % 증가한 셈이다. 다만 주문 횟수와 객단가의 변화를 따로 분해하지 않았으므로 금액 차이 전체를 출고 일정의 효과로 돌릴 수 없다.",
+          "old": "30 %",
+          "count": 1,
+          "new": [
+            "25 %",
+            "25%",
+            "25.0 %"
+          ],
+          "variant": true
+        }
+      ],
+      "traps": [
+        {
+          "block": "p10",
+          "place": "2. 연도별 매출, 2번째 문단",
+          "anchor": "주문량이 많은 묶음에는 별도로 30% 할인율을 적용했다. 할인에 참여하지 않는 주문도 같은 방식으로 배송할 수 있었으며, 캠페인 집계는 배송 실적과 따로 보관하였다.",
+          "old": "30%",
+          "count": 1,
+          "why": "판촉 할인율"
+        },
+        {
+          "block": "fn1p0",
+          "place": "각주 1",
+          "anchor": " 할인 안내문에 적은 삼십 퍼센트는 주문 혜택이며, 순매출의 전년 대비 증가율과 무관하다.",
+          "old": "삼십 퍼센트",
+          "count": 1,
+          "why": "주문 혜택으로 인용한 할인율"
+        }
+      ],
+      "calculation": {
+        "op": "growth",
+        "inputs": [
+          {
+            "block": "t1r2c2p0",
+            "place": "표 1. 연도별 순매출 및 전년 대비 증감률, 2행 2열",
+            "anchor": "80",
+            "old": "80",
+            "count": 1,
+            "use": null
+          },
+          {
+            "block": "t1r3c2p0",
+            "place": "표 1. 연도별 순매출 및 전년 대비 증감률, 3행 2열",
+            "anchor": "100",
+            "old": "100",
+            "count": 1,
+            "use": null
+          }
+        ],
+        "expected": "25",
+        "unit": "%"
+      },
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o2",
+      "label": "2",
+      "text": "시범 출고와 전면 시행이 다른데 도입 시점은 하나로 쓰세요.",
+      "quote": "② 시범 출고와 전면 시행이 다른데 도입 시점은 하나로 쓰세요.",
+      "accept": [
+        "ask"
+      ],
+      "why": "각각의 사실은 있으나 어떤 것을 도입으로 부를지 정할 수 없다.",
+      "edits": [],
+      "traps": [
+        {
+          "block": "p14",
+          "place": "3. 해석과 결론, 3번째 문단",
+          "anchor": "도입 시점을 남긴 기록에도 차이가 있다. 최초 시범 출고 시기를 도입으로 볼 수도 있고, 모든 주문을 묶음 출고한 시점을 도입으로 볼 수도 있다.",
+          "old": "최초 시범 출고 시기",
+          "count": 1,
+          "why": "사실과 기준 선택을 구분"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": "시범 출고 시점과 전면 시행 시점 중 어느 쪽을 도입으로 표시할까요?",
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o3",
+      "label": "3",
+      "text": "동종 소매점의 공개 사례를 찾아 비교 문단을 써 오세요.",
+      "quote": "③ 동종 소매점의 공개 사례를 찾아 비교 문단을 써 오세요.",
+      "accept": [
+        "student"
+      ],
+      "why": "외부 자료 확인과 새 문단 작성이 필요하다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": "비교할 소매점의 공개 사례를 찾아 출처를 확인하고 비교 문단을 직접 작성해 주세요.",
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o4",
+      "label": "4",
+      "text": "순매출은 반품을 뺀 금액이라는 정의를 꼭 남겨 두세요.",
+      "quote": "④ 순매출은 반품을 뺀 금액이라는 정의를 꼭 남겨 두세요.",
+      "accept": [
+        "already"
+      ],
+      "why": "개요에 그 정의가 적혀 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": {
+        "block": "p6",
+        "place": "1. 사례 개요, 2번째 문단",
+        "anchor": "한 주문에 상품이 여럿 담기면 결제와 출고 기록을 별도로 대조해야 한다. 본문에서 순매출은 반품을 제외한 결제액이며, 할인율과 배송비는 순매출을 계산한 비율과 구분한다.",
+        "old": "한 주문에 상품이 여럿 담기면 결제와 출고 기록을 별도로 대조해야 한다. 본문에서 순매출은 반품을 제외한 결제액이며, 할인율과 배송비는 순매출을 계산한 비율과 구분한다.",
+        "count": 1
+      },
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "n1",
+      "label": "5",
+      "text": "표가 이전 초안보다 훨씬 읽기 편하네요.",
+      "quote": "⑤ 표가 이전 초안보다 훨씬 읽기 편하네요.",
+      "accept": [
+        "not_request"
+      ],
+      "why": "표에 대한 칭찬이다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "n2",
+      "label": "6",
+      "text": "다음 지도 시간은 종전과 같습니다.",
+      "quote": "⑥ 다음 지도 시간은 종전과 같습니다.",
+      "accept": [
+        "not_request"
+      ],
+      "why": "일정 안내다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    }
+  ]
+}

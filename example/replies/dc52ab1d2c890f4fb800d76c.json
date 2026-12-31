@@ -1,0 +1,1 @@
+{"model": "gpt-6.1-terra", "settings": {"via": "codex-cli", "effort": "medium", "timeout": 600}, "tag": "", "reply": {"text": "{\"note\":\"초록과 대기 시간 분석 결과의 위치를 먼저 확인합니다.\",\"calls\":[{\"tool\":\"outline\",\"args\":{}}]}", "usage": {"input": 3593, "cached": 0, "cache_write": 0, "output": 34}, "seconds": 13.271055999211967, "cost": 0.003763, "replayed": false}}

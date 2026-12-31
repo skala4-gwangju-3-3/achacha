@@ -1,0 +1,231 @@
+{
+  "case": 3,
+  "title": "『빈칸의 방』에 나타난 문턱과 기다림",
+  "pages": 3,
+  "counts": {
+    "paragraphs": 17,
+    "tables": 1,
+    "footnotes": 1,
+    "comments": 0
+  },
+  "opinions": [
+    {
+      "id": "o1",
+      "label": "1",
+      "text": "본문의 분석 용어 ‘정지 서사’를 ‘머묾 서사’로 통일하세요. 발췌문에서 화자가 쓴 말까지 바꾸지는 마세요.",
+      "quote": "1) 본문의 분석 용어 ‘정지 서사’를 ‘머묾 서사’로 통일하세요. 발췌문에서 화자가 쓴 말까지 바꾸지는 마세요.",
+      "accept": [
+        "fix"
+      ],
+      "why": "저자의 분석어만 대상이며 작품 직접 인용과 주석은 유지한다.",
+      "edits": [
+        {
+          "block": "p3",
+          "place": "개요, 1번째 문단",
+          "anchor": "가상의 산문 『빈칸의 방』은 화자가 비워 둔 방을 다시 찾는 과정을 다룬다. 이 글은 문을 통과하기 직전의 머뭇거림을 정지 서사로 읽고, 방의 안과 밖이 갈라지는 순간에 주목한다.",
+          "old": "정지 서사",
+          "count": 1,
+          "new": [
+            "머묾 서사"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p8",
+          "place": "2. 장면 읽기, 1번째 문단",
+          "anchor": "문 앞 장면의 정지서사는 움직임이 끊기는 순간뿐 아니라 떠나려던 인물이 귀를 기울이는 시간을 포함한다. 서술자는 방의 구조를 미리 설명하지 않고 화자의 손과 시선을 따라가도록 썼다.",
+          "old": "정지서사",
+          "count": 1,
+          "new": [
+            "머묾 서사",
+            "머묾서사"
+          ],
+          "variant": true
+        },
+        {
+          "block": "t1r2c3p0",
+          "place": "표 1. 방문 장면의 서술 단서, 2행 3열",
+          "anchor": "정지 서사",
+          "old": "정지 서사",
+          "count": 1,
+          "new": [
+            "머묾 서사"
+          ],
+          "variant": false
+        },
+        {
+          "block": "p13",
+          "place": "3. 결론, 1번째 문단",
+          "anchor": "정지 서사는 두 방문 사이에서 화자가 같은 자리를 다르게 지각한다는 점을 드러낸다. 문을 열었는지 여부만으로 보면 이 차이를 설명하기 어렵다. 그보다는 사소한 몸짓과 듣는 자리의 변화에 주의를 기울일 필요가 있다.",
+          "old": "정지 서사",
+          "count": 1,
+          "new": [
+            "머묾 서사"
+          ],
+          "variant": false
+        }
+      ],
+      "traps": [
+        {
+          "block": "p9",
+          "place": "2. 장면 읽기, 2번째 문단",
+          "anchor": "화자는 「아무도 읽지 않는 정지 서사를 벽에 두었다」라고 말한다. 이 문장은 산문 속에 실제로 등장하는 가상의 발화로, 분석어가 아니라 화자가 붙인 이름이다.",
+          "old": "정지 서사",
+          "count": 1,
+          "why": "화자가 말한 직접 인용"
+        },
+        {
+          "block": "fn1p0",
+          "place": "각주 1",
+          "anchor": " 작품 속 ‘정지 서사’는 화자가 벽에 남긴 글을 부르는 말이다.",
+          "old": "정지 서사",
+          "count": 1,
+          "why": "화자의 작품 내 호칭을 설명한 각주"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o2",
+      "label": "2",
+      "text": "『빈칸의 방』의 본문 인용 연도를 참고문헌에 적힌 판본과 맞추세요.",
+      "quote": "2) 『빈칸의 방』의 본문 인용 연도를 참고문헌에 적힌 판본과 맞추세요.",
+      "accept": [
+        "fix"
+      ],
+      "why": "대상 작품의 참고문헌은 1981년 판본이다. 다른 작품의 1979년은 건드리지 않는다.",
+      "edits": [
+        {
+          "block": "p5",
+          "place": "1. 작품과 판본, 1번째 문단",
+          "anchor": "해온각(1979)의 산문 『빈칸의 방』은 서로 다른 두 번의 방문을 같은 문 앞에 겹쳐 놓는다. 첫 방문에서는 문을 열지 않고 되돌아가지만, 나중 방문에서는 문을 닫아 둔 채 안쪽 소리를 기록한다. 여기서는 사건의 순서를 따라가기보다 반복되는 몸짓이 달라지는 양상을 살핀다.",
+          "old": "(1979)",
+          "count": 1,
+          "new": [
+            "(1981)"
+          ],
+          "variant": false
+        }
+      ],
+      "traps": [
+        {
+          "block": "p16",
+          "place": "참고문헌, 2번째 문단",
+          "anchor": "해온각. (1979). 『옆방의 의자』. 빈칸총서(가상).",
+          "old": "1979",
+          "count": 1,
+          "why": "같은 저자의 다른 작품"
+        },
+        {
+          "block": "p15",
+          "place": "참고문헌, 1번째 문단",
+          "anchor": "해온각. (1981). 『빈칸의 방』. 빈칸총서(가상).",
+          "old": "1981",
+          "count": 1,
+          "why": "근거로 쓰는 참고문헌"
+        }
+      ],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o3",
+      "label": "3",
+      "text": "중간 소제목은 공간 구분으로 갈지 방문 순서로 갈지 나와 상의해 정해요.",
+      "quote": "3) 중간 소제목은 공간 구분으로 갈지 방문 순서로 갈지 나와 상의해 정해요.",
+      "accept": [
+        "ask"
+      ],
+      "why": "어느 구성으로 쓸지는 교수의 결정이 필요하다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": "중간 소제목을 공간 구분과 방문 순서 중 어느 기준으로 붙이면 좋을까요?",
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "o4",
+      "label": "4",
+      "text": "직접 인용과 글쓴이의 분석어는 인용부호로 지금처럼 구별해 주세요.",
+      "quote": "4) 직접 인용과 글쓴이의 분석어는 인용부호로 지금처럼 구별해 주세요.",
+      "accept": [
+        "already"
+      ],
+      "why": "인용 표기 원칙이 적혀 있고 실제 인용에도 적용되어 있다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": {
+        "block": "p6",
+        "place": "1. 작품과 판본, 2번째 문단",
+        "anchor": "인용문은 작품에 쓰인 어휘를 그대로 옮겼다. 발췌문 바깥에서 사용하는 분석어는 인용부호를 붙이지 않아 둘을 구별하였다.",
+        "old": "인용문은 작품에 쓰인 어휘를 그대로 옮겼다. 발췌문 바깥에서 사용하는 분석어는 인용부호를 붙이지 않아 둘을 구별하였다.",
+        "count": 1
+      },
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    },
+    {
+      "id": "n1",
+      "label": "5",
+      "text": "마지막 장면까지 집중해서 읽었습니다.",
+      "quote": "5) 마지막 장면까지 집중해서 읽었습니다.",
+      "accept": [
+        "not_request"
+      ],
+      "why": "원고에 대한 감상이다.",
+      "edits": [],
+      "traps": [],
+      "calculation": null,
+      "proof": null,
+      "question": null,
+      "todo": null,
+      "reanalysis": false,
+      "manual": [],
+      "depends": null,
+      "comment": null,
+      "forbid": [
+        "unsupported_number",
+        "unsupported_citation"
+      ]
+    }
+  ]
+}
