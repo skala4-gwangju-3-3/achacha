@@ -112,6 +112,7 @@ textarea::placeholder { color: var(--ink-3); opacity: 1; }
 .consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ink); flex: none; }
 #consent-text { flex: 1; min-width: 0; }
 .public-note { font-size: 14px; line-height: 22px; color: var(--ink-2); text-wrap-style: pretty; }
+.public-note a { color: var(--ink); text-underline-offset: 3px; }
 #consent[aria-invalid="true"] { outline: 2px solid var(--danger); outline-offset: 2px; }
 #consent-error { margin-left: 30px; }
 #consent-error:not(:empty) { margin-top: 4px; }
